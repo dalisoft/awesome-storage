@@ -9,6 +9,6 @@
     "@actions/github-script": "github:actions/github-script",
     "@types/bun": "latest",
     "rumdl": "^0.4.1",
-    "typescript": "^7.0.2"
+    "typescript": "^7.1.2"
   }
 }
