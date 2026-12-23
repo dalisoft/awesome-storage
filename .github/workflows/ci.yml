@@ -7,9 +7,8 @@ name: CI
 #
 # PRs use pull_request_target so every job runs the *base branch* copy of
 # this workflow and of .github/scripts: a fork cannot edit the checks that
-# decide approve / request changes, while comments and reviews still work.
-# PR code is never checked out: only the text of its Markdown files is
-# downloaded through the API into ./pr for linting.
+# decide approve / request changes. PR files are only checked out (without
+# credentials) into ./pr for linting and are never executed.
 on:
   push:
   pull_request_target:
@@ -31,21 +30,20 @@ jobs:
     permissions:
       contents: read
     steps:
-      # Base branch (trusted): provides .rumdl.toml and scripts
+      # Base branch (trusted): provides .rumdl.toml
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      # PR head (untrusted): Markdown text only, linted with the base config
-      - name: Download PR Markdown files
-        if: github.event_name == 'pull_request_target'
-        uses: actions/github-script@v9.0.0
-        env:
-          PR_DIR: ${{ github.workspace }}/pr
+      # PR head (untrusted): data only, linted with the base config
+      - if: github.event_name == 'pull_request_target'
+        uses: actions/checkout@v7.0.1
         with:
-          script: |
-            const { default: prMarkdown } = await import('${{ github.workspace }}/.github/scripts/pr-markdown.js')
-
-            await prMarkdown({github, context, core})
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: pr
+          persist-credentials: false
+          # Safe here: read-only token, and PR files are linted, never executed
+          allow-unsafe-pr-checkout: true
       - uses: rvben/rumdl@v0.4.2
         with:
           config: .rumdl.toml
