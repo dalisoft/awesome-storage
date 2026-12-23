@@ -44,7 +44,7 @@ jobs:
           persist-credentials: false
           # Safe here: read-only token, and PR files are linted, never executed
           allow-unsafe-pr-checkout: true
-      - uses: rvben/rumdl@v0.4.2
+      - uses: rvben/rumdl@v0.4.3
         with:
           config: .rumdl.toml
           command: fmt-check
