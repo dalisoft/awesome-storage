@@ -102,4 +102,5 @@ You can support project by **Clicking to name of service**, with 💲 badge, not
 ## References
 
 - <https://eylenburg.github.io/cloud_comparison.htm> - Useful page for matching your needs
+- <https://www.priviy.com/en/cloud-storage-cost-calculator> - Total cost over 1 to 5 years for a given storage size (lifetime vs subscription plans, E2EE and jurisdiction shown per provider)
 - <https://rclone.org> - rclone homepage and supported cloud storage for easier managing from Linux
