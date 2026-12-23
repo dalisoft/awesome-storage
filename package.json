@@ -8,7 +8,7 @@
   "devDependencies": {
     "@actions/github-script": "github:actions/github-script",
     "@types/bun": "latest",
-    "rumdl": "^0.4.1",
+    "rumdl": "^0.4.3",
     "typescript": "^7.1.2"
   }
 }
