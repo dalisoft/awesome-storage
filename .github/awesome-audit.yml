@@ -1,0 +1,50 @@
+# .github/awesome-audit.yml for dalisoft/awesome-storage
+authorized_access:
+  - dalisoft
+  - dependabot[bot]
+allowed_files:
+  - README.md
+  - rclone.md
+minimum_account_age: 60 # days
+minimum_project_age: 45 # days
+auto_close_project_age: 15 # auto-reject & close PRs for projects <= 15d old
+minimum_github_stars: 15
+require_starred: true
+require_branch_up_to_date: warn # warn (optional/preferred) | fail | off
+signed_commits: true
+auto_merge_min_score: 0.82
+reject_max_score: 0.36
+
+pr:
+  presets: conventional-commits
+  title: check    # check | skip (default: skip)
+  commits: skip   # check | skip (default: skip)
+  branch: skip    # check | skip (default: skip)
+
+reviewer:
+  name: Davlatjon Shavkatov
+  email: opensource@dalisoft.uz
+  on_behalf_of: Dav
+  url: https://github.com/dalisoft
+
+models:
+  vision: gpt-6-luna
+  vision_reasoning_effort: high
+
+checks:
+  require_english: true
+  require_public_pricing: true
+  require_self_serve: true
+  verify_pricing_table: true
+
+criteria:
+  include: >
+    Cloud storage providers for individuals and family (Cloud + Workspace, Cloud, Media),
+    S3-compatible object storage, or self-hosted cloud storage software
+  exclude: >
+    Generic VPS/web host without storage product, file-sharing spam/scam,
+    dead site, waitlist-only service, or enterprise-only sales-contact storage
+  extra_rules:
+    - 'Paid cloud/S3 entries must show clear minimal annual pricing ($/y or $/yr) matching the live pricing page, sorted ascending by price within the section.'
+    - 'Use direct canonical links without referral/affiliate params or trailing slashes; site must have an English version.'
+    - 'Self-hosted open-source storage entries do not require paid plans.'
