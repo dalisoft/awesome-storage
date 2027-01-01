@@ -45,6 +45,6 @@ criteria:
     Generic VPS/web host without storage product, file-sharing spam/scam,
     dead site, waitlist-only service, or enterprise-only sales-contact storage
   extra_rules:
-    - 'Paid cloud/S3 entries must show clear minimal annual pricing ($/y or $/yr) matching the live pricing page, sorted ascending by price within the section.'
+    - 'Paid cloud/S3 entries must show clear minimal annual pricing matching the live pricing page, sorted ascending by price within the section. Allowed currencies: USD (`$/y` or `$/yr`) and EUR (`€/y` or `€/yr`) only — keep native EUR as EUR (sorted by exchange rate as of submission date) and convert other currencies to the closest allowed currency (USD or EUR).'
     - 'Use direct canonical links without referral/affiliate params or trailing slashes; site must have an English version.'
     - 'Self-hosted open-source storage entries do not require paid plans.'
